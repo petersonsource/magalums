@@ -1,0 +1,31 @@
+package io.github.petesron.magalums.schedule;
+
+import io.github.petesron.magalums.service.NotificationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
+import java.util.concurrent.TimeUnit;
+
+@Component
+public class MagaluTaskScheduler {
+
+    private static final Logger logger = LoggerFactory.getLogger(MagaluTaskScheduler.class);
+
+    private final NotificationService notitifcationService;
+
+    public MagaluTaskScheduler(NotificationService notitifcationService) {
+        this.notitifcationService = notitifcationService;
+    }
+
+
+    @Scheduled(fixedDelay = 1, timeUnit = TimeUnit.MINUTES)
+    public void runTasks(){
+        var dateTime = LocalDateTime.now();
+        logger.info("Running at {}", dateTime);
+        notitifcationService.sendAndCheckNotification(dateTime);
+    }
+
+}
